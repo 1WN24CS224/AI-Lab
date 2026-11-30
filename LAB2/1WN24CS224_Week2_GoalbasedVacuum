@@ -1,0 +1,29 @@
+rooms = {
+    "A": "DIRTY",
+    "B": "DIRTY"
+}
+position = "A"
+
+print("Initial State:")
+print(rooms)
+print("Vacuum:", position)
+
+while True:
+
+    
+    if rooms[position] == "DIRTY":
+        print("Room", position, "is dirty, action: SUCK")
+        rooms[position] = "CLEAN"
+
+    if rooms["A"] == "CLEAN" and rooms["B"] == "CLEAN":
+        print("\nGoal Achieved!")
+        print(rooms)
+        break
+
+    
+    if position == "A":
+        position = "B"
+    else:
+        position = "A"
+
+    print("Moving to room", position)
