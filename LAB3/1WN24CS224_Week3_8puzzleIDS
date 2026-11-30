@@ -1,0 +1,86 @@
+def is_goal(state):
+    return state == [1, 2, 3,
+                     4, 5, 6,
+                     7, 8, 0]
+
+
+def get_neighbors(state):
+    neighbors = []
+
+    zero = state.index(0)
+    row = zero // 3
+    col = zero % 3
+
+    moves = [
+        (-1, 0), 
+        (1, 0), 
+        (0, -1), 
+        (0, 1) 
+    ]
+
+    for dr, dc in moves:
+        nr = row + dr
+        nc = col + dc
+
+        if 0 <= nr < 3 and 0 <= nc < 3:
+            new_zero = nr * 3 + nc
+
+            new_state = state.copy()
+            new_state[zero], new_state[new_zero] = \
+                new_state[new_zero], new_state[zero]
+
+            neighbors.append(new_state)
+
+    return neighbors
+
+
+def dls(state, depth, path):
+    if is_goal(state):
+        return path
+
+    if depth == 0:
+        return None
+
+    for next_state in get_neighbors(state):
+
+        if next_state not in path:
+            result = dls(
+                next_state,
+                depth - 1,
+                path + [next_state]
+            )
+
+            if result:
+                return result
+
+    return None
+
+
+def iddfs(start):
+    depth = 0
+
+    while True:
+        result = dls(start, depth, [start])
+
+        if result:
+            return result
+
+        depth += 1
+
+
+
+start = [
+    7, 2, 4,
+    1, 0, 6,
+    3, 5, 8
+]
+
+solution = iddfs(start)
+
+print("Solution:")
+
+for state in solution:
+    print(state[0:3])
+    print(state[3:6])
+    print(state[6:9])
+    print()/;
